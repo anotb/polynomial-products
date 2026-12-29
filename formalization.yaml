@@ -1,0 +1,97 @@
+version: "v0.4"
+project:
+  name: Distinct products of polynomial values in short intervals
+  description: >-
+    In 1984 Erdős and Turk asked for a longer interval on which different
+    subsets of the inputs give different products of polynomial values.
+    We prove that for every fixed nonconstant irreducible polynomial F with
+    integer coefficients there is a constant c > 0 such that for all
+    sufficiently large integers x and every integer D between 0 and
+    c (log x / log log x)², the products of F over the subsets of
+    {x, x+1, …, x+D} are all distinct. This answers Problem 1 on page 170
+    of their paper. The proof uses one resultant for each distance between
+    inputs and counts the distances from the first occurrence of each
+    prime power.
+  authors: [Rahil Banthia]
+  responsible_maintainers: [Rahil Banthia]
+  license: Apache-2.0
+classification:
+  arxiv: [math.NT]
+  msc2020: [11N32, 11B75]
+sources:
+  - title: Distinct products of polynomial values in short intervals
+    authors: [Rahil Banthia]
+    type: original-proof
+    location: Theorem 1, Sections 1 and 2 of paper/products.pdf
+    relationship: other
+    note: The paper and the Lean development present the all-degree bound together.
+  - title: Products of integers in short intervals
+    authors: [P. Erdős, J. Turk]
+    type: paper
+    id: https://doi.org/10.4064/aa-44-2-147-174
+    location: Lemma 5.3 and Theorem 5.1 on pages 159–160, (3A) and P1 on page 170
+    relationship: background
+    note: >-
+      The source of P1 and the earlier bound of order log x / log log x.
+      The authors treat ordinary integers at the squared scale. The proof
+      here uses their counting idea with a common resultant at every
+      distance to handle arbitrary irreducible polynomials.
+  - title: On the least common multiple of several consecutive values of a polynomial
+    authors: [Artūras Dubickas]
+    type: paper
+    id: https://doi.org/10.1090/spmj/1755
+    location: Lemma 2 and equations (9)–(12)
+    relationship: background
+    note: Reduced resultants in the study of the product divided by the least common multiple.
+  - title: Nontrivial effective lower bounds for the least common multiple of some quadratic sequences
+    authors: [Sid Ali Bousla, Bakir Farhi]
+    type: paper
+    id: https://cs.uwaterloo.ca/journals/JIS/VOL23/Farhi/farhi22.pdf#page=13
+    location: Theorem 11(1)
+    relationship: background
+    note: >-
+      Section 2 of our paper explains how the earlier bound for quadratic
+      sequences also yields the estimate needed for quadratics. The Lean
+      proof treats all degrees at once.
+related_formalizations: []
+status:
+  scope: Theorem 1, distinct subset products for irreducible integer polynomials.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: ErdosTurk.Expanded.problem_one
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+automation:
+  methods:
+    - method: agent
+      models: [OpenAI GPT 6.3 Astra]
+      framework: OpenAI Codex
+      tool_setup: Developed the arguments, wrote and tested the Lean proof, and drafted the manuscript.
+    - method: agent
+      models: [Google Gemini 4 Neon]
+      framework: Antigravity
+      tool_setup: Reviewed the mathematics and exposition of the manuscript and README.
+  notes: Rahil Banthia directed the research and selected the result for publication.
+fidelity:
+  divergences: >-
+    Theorem 1 includes degree one. The original question asks for a longer
+    range when the degree exceeds one. The interval includes both endpoints.
+    The threshold and the positive constant may depend on F. Products use
+    integer values and include the empty product. The proof establishes
+    the divisibility for equal products in Lemma 3 directly. Theorem 2
+    on real polynomials is outside this comparison. Challenge.lean contains
+    the statement with a placeholder. The solution and its dependencies
+    contain no proof placeholders.
+review:
+  status: agent-reviewed
+  reviewers: [OpenAI GPT 6.3 Astra, Google Gemini 4 Neon]
+  notes: >-
+    Independent readings checked the source question, arguments and
+    exposition. Lean, con-ron and NanoDa accepted the solution with the
+    three listed axioms. The replay also tests rejection of an unproved
+    solution and two changes to the hypotheses.

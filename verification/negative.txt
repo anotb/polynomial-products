@@ -1,0 +1,3 @@
+Rejected an unproved solution.
+Rejected the proof with irreducibility removed.
+Rejected the question with degree zero allowed.

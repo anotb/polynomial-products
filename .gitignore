@@ -1,0 +1,13 @@
+.lake/
+*.olean*
+*.ilean
+*.trace
+*.ir
+*.ndjson
+__pycache__/
+paper/*.aux
+paper/*.log
+paper/*.toc
+paper/*.out
+paper/*.xdv
+paper/*.synctex.gz

@@ -1,0 +1,464 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,textwidth=151mm,textheight=236mm,centering,headheight=14pt,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,xcolor,fancyhdr,tikz}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{hyperref}
+\linespread{1.055}
+\definecolor{ink}{HTML}{172D42}
+\definecolor{sea}{HTML}{00665E}
+\definecolor{rust}{HTML}{9A4418}
+\definecolor{rulegray}{HTML}{BCC9D0}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+  pdftitle={Distinct products of polynomial values in short intervals},
+  pdfauthor={Rahil Banthia},pdfsubject={Number theory},bookmarksnumbered=true}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ET}{Erd\H{o}s and Turk}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\sgn}{sgn}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parskip}{1.5pt plus .5pt}
+\setlength{\parindent}{1.2em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Distinct products in short intervals}
+\fancyhead[R]{\small\color{ink}Rahil Banthia}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+
+\begin{center}
+  {\color{ink}\fontsize{21}{25}\selectfont\bfseries
+   Distinct products of polynomial values\\in short intervals\par}
+  \vspace{9pt}
+  {\large Rahil Banthia\par}
+  \vspace{4pt}
+  {\small 29 December 2026\par}
+\end{center}
+
+\begin{abstract}
+\noindent
+Let $F\in\Z[X]$ be nonconstant and irreducible. We prove that for
+some $c_F>0$ and every sufficiently large integer $x$, the product
+of the values of $F$ on a subset of
+$[x,x+c_F(\log x/\log\log x)^2]\cap\Z$ determines the subset.
+This answers Problem~1 of \ET{} (1984). We use a single resultant
+to control the common factors of all pairs of values at a given
+distance. A second proof, by comparing power sums, gives the
+constant $4/(\pi\log 2)^2$ for every nonconstant real polynomial.
+\end{abstract}
+
+\section{The question}
+
+For $F(X)=X^2+X+1$ the pairs $\{2,16\}$ and $\{4,9\}$ give the
+same product,
+\[
+                 F(2)F(16)=7\cdot273=1911=21\cdot91=F(4)F(9).
+\]
+How wide must an interval of large integers be to contain two
+different subsets with equal products of their $F$-values?
+The subsets need not have the same size, and both sizes may grow.
+
+For integers $x\ge3$ and $D\ge0$ write
+$I(x,D)=\{x,x+1,\ldots,x+D\}$ for the interval of width $D$.
+For $A\subseteq I(x,D)$ put
+\[
+       P_F(A)=\prod_{a\in A}F(a),\qquad
+       P_F(\varnothing)=1,\qquad L(x)=\frac{\log x}{\log\log x}.
+\]
+All logarithms are natural.
+
+In 1984 \ET{} \cite[p.~170, (3A)]{ET} showed that for a nonconstant
+irreducible $F\in\Z[X]$ the products $P_F(A)$ are distinct for
+$D\le b_F L(x)$ and $x$ sufficiently large. For $F(X)=X$ they reached
+$D\le c L(x)^2$ \cite[Theorem~5.1]{ET}. Their
+\href{https://users.renyi.hu/~p_erdos/1984-17.pdf\#page=24}{Problem~1}
+asks for a longer range than $b_F L(x)$ when $\deg F>1$.
+
+\begin{theorem}\label{thm:one}
+For each nonconstant irreducible $F\in\Z[X]$ there are constants
+$c_F>0$ and $x_F\ge3$ such that, for $x\ge x_F$ and $D\le c_F L(x)^2$,
+the $2^{D+1}$ products $P_F(A)$ with $A\subseteq I(x,D)$ are all distinct.
+\end{theorem}
+
+The proof in Section~\ref{sec:distance}, also verified in Lean~4,
+adapts the counting argument of \ET{} \cite[Lemma~5.3]{ET} for
+ordinary integers. Section~\ref{sec:real} gives a second proof.
+It uses the lowest power sum on which the subsets disagree and
+works even when $F$ has repeated roots or nonintegral coefficients.
+
+\begin{theorem}\label{thm:real}
+Let $c_*=4/(\pi\log 2)^2$. For every nonconstant $F\in\R[X]$ there
+exists $x_F\ge3$ such that for all $x\ge x_F$ and $D\le c_* L(x)^2$
+the absolute values $|P_F(A)|$ with $A\subseteq I(x,D)$ are all distinct.
+\end{theorem}
+
+\clearpage
+\section{Counting by distance}\label{sec:distance}
+
+What makes $D!$ useful for products of consecutive integers is
+that $\gcd(i,j)$ divides $j-i$ whenever $i<j$. For a sequence of
+positive integers $f(i)$ on $I(x,D)$, suppose we have positive
+integers $R(1),\ldots,R(D)$ such that
+\begin{equation}\label{eq:shift}
+           \gcd(f(i),f(j))\mid R(j-i)
+           \qquad(x\le i<j\le x+D).
+\end{equation}
+For each distance $h$, the \emph{same} integer $R(h)$ must work
+for every pair at that distance.
+
+\begin{lemma}\label{lem:gaps}
+Under \eqref{eq:shift}, for each nonempty $S\subseteq I(x,D)$,
+\[
+        \frac{\prod_{i\in S} f(i)}{\lcm_{i\in S} f(i)}
+              \ \Bigm|\ \prod_{h=1}^D R(h).
+\]
+If $S=A\sqcup B$ and $\prod_{i\in A}f(i)=\prod_{j\in B}f(j)=M$,
+then $M\mid\prod_{h=1}^D R(h)$.
+\end{lemma}
+
+\begin{proof}
+Write $v_p(m)$ for the exponent of a prime $p$ in $m$.
+At each level $e\ge1$ mark the inputs $i\in S$
+for which $p^e\mid f(i)$. If there are $t_e$ marks, the exponent of
+$p$ in the quotient on the left is
+\[
+             \sum_{e\ge1}\max\{t_e-1,0\}.
+\]
+Indeed, the product counts every mark and the least common multiple
+counts one at each occupied level.
+
+When $t_e>0$, measure distances from the leftmost mark to all the
+others. This gives $t_e-1$ \emph{distinct} positive integers $h\le D$,
+each with $p^e\mid R(h)$ by \eqref{eq:shift}. A given $h$ is available at exactly
+$v_p(R(h))$ levels. The displayed sum is therefore at most
+$\sum_{h=1}^D v_p(R(h))$.
+
+For the last assertion the numerator is $M^2$ and the denominator
+divides $M$, since every $f(i)$ divides $M$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.745cm,y=0.71cm,font=\small]
+  \node[anchor=east] at (1.3,1) {$i$};
+  \node[anchor=east] at (1.3,0) {$F(i)$};
+  \draw[rulegray] (1.75,1) -- (16.25,1);
+  \foreach \i in {2,...,16} \draw[rulegray] (\i,.94) -- (\i,1.06);
+  \foreach \i/\v in {2/7,4/21,9/91,16/273}{
+    \fill[ink] (\i,1) circle (1.9pt);
+    \node[above=3pt,ink] at (\i,1) {$\i$};
+    \node at (\i,0) {$\v$};
+    \draw[rulegray,densely dotted] (\i,-.35) -- (\i,-3.05);
+  }
+  \foreach \p/\y/\i in {3/-1/4,7/-2/2,13/-3/9}{
+    \node[anchor=east] at (1.3,\y) {$p=\p$};
+    \draw[sea,line width=.85pt] (\i,\y) -- (16,\y);
+    \fill[rust] (\i-.125,\y-.13) rectangle (\i+.125,\y+.13);
+  }
+  \foreach \i/\y/\h in {16/-1/12,4/-2/2,9/-2/7,16/-2/14,16/-3/7}{
+    \fill[sea] (\i,\y) circle (2.25pt);
+    \node[anchor=east,fill=white,inner sep=2pt,text=sea] at (\i-.17,\y) {$+\h$};
+  }
+\end{tikzpicture}
+\caption{The four inputs in the opening example. Each square marks the
+first input whose value is divisible by $p$. Each dot gives another
+such input, labelled by its distance from the square. For $p=7$ the
+three distances are $2$, $7$ and $14$, although two pairs of inputs
+are seven apart.}\label{fig:gaps}
+\end{figure}
+
+In Figure~\ref{fig:gaps}, $F(X)=X^2+X+1$ and one can take
+$R(h)=h^2(h^2+3)$. The same distance may occur for different primes.
+For example $R(7)=7^2\cdot52$ accounts for both $7$ and $13$. For these four inputs the least common multiple
+is $273$ and the quotient is $3\cdot7^3\cdot13=7\cdot1911$.
+
+\clearpage
+\subsection*{The polynomial case}
+
+\begin{proof}[Proof of Theorem~\ref{thm:one}]
+For large $x$, $f(i)=|F(i)|$ satisfies $\log f(i)\ge\tfrac12\log x$
+for $i\ge x$, since $F$ has positive degree. Thus $f(i)>1$ and we
+may take $D\ge1$. For a positive integer $h$ put
+\[
+          R(h)=\bigl|\Res_X\bigl(F(X),F(X+h)\bigr)\bigr|.
+\]
+By Gauss's lemma $F$ is irreducible over $\mathbb Q$. If it shared
+a factor with its translate, equality of leading coefficients would
+give $F(X+h)=F(X)$, impossible in characteristic zero. Thus $R(h)>0$.
+Evaluating the integral B\'ezout identity for the resultant at $X=i$
+gives \eqref{eq:shift}. Since the signed resultant is a fixed
+polynomial in $h$, some $C\ge1$ depending only on $F$ satisfies
+\[
+                 \log R(h)\le C(1+\log D)=H\qquad(1\le h\le D).
+\]
+Suppose two different subsets give equal products in absolute value.
+Cancel the common indices. The remaining sets $A,B$ are disjoint
+and nonempty, with
+\[
+               M=\prod_{i\in A} f(i)=\prod_{j\in B} f(j).
+\]
+Fix $i\in A$. Since $f(i)$ divides the product over $B$, comparing
+prime exponents gives
+\[
+  f(i)\ \Bigm|\ \prod_{j\in B}\gcd(f(i),f(j))
+        \ \Bigm|\ \prod_{j\in B}R(|i-j|),
+  \qquad \tfrac12\log x\le |B| H .
+\]
+This lower bound for $|B|$ and Lemma~\ref{lem:gaps} give
+\[
+         \frac{(\log x)^2}{4H}
+         \le \frac{|B|}2 \log x
+         \le \log M \le D H .
+\]
+Take $c_F=1/(100C^2)$. If $D\le c_F L(x)^2$, then
+$\log D\le 2\log\log x$ and $H\le 3C\log\log x$ for large $x$.
+We obtain $(\log x)^2\le 4DH^2\le (36/100)(\log x)^2$, a contradiction.
+\end{proof}
+
+\paragraph{Relation to earlier bounds.}
+For $F(X)=X$ we may take $R(h)=h$, giving the divisor $D!$ of
+\cite[Lemma~5.3]{ET}. Dubickas \cite[Lemma~2 and (9)--(12)]{Dub}
+uses reduced resultants to study the periodicity of the quotient
+for fixed $D$. Here we need a bound as $D$ grows with $x$.
+
+For quadratics, the upper bound $\log M\ll_F D\log(2D)$ also
+follows from Bousla and Farhi \cite[Theorem~11(1)]{BF}. For integers
+$m,a\ge1$ and $K\ge0$, they prove that the product of $j^2+a$ over
+$m\le j\le m+K$, divided by the least common multiple of the same
+values, divides $a K!\prod_{h=1}^K(h^2+4a)$.
+
+The divisibility extends to $a<0$ with $-a$ nonsquare, on taking
+absolute values. All factors are nonzero. For each prime $p$ replace
+$a$ by a positive integer congruent to it modulo a power of $p$ large
+enough to preserve every valuation in the formula.
+
+Up to sign, write $F(X)=uX^2+vX+w$ with $u>0$ and nonsquare
+discriminant $\Delta$. Since $4uF(i)=(2ui+v)^2-\Delta$, take
+$a=-\Delta$, $m=2ux+v$ and $K=2uD$. Scaling $s$ values by $4u$
+multiplies their quotient by $(4u)^{s-1}$. Adjoining a missing term
+multiplies it by the gcd of that term and the previous least common
+multiple. Hence $M$ divides the full quotient, whose logarithm is
+$O_F(D\log(2D))$.
+
+\clearpage
+\section{The first unequal power sum}\label{sec:real}
+
+For real polynomials we can take logarithms and compare power sums of
+the two sets of inputs. Dubickas and Sha \cite[Theorem~3.1, (3.7)]{DS}
+use such an expansion for a fixed tuple of algebraic shifts.
+Here the tuple grows with $x$, so we must control both the index
+of the first unequal power sum and the size of the difference.
+
+Suppose Theorem~\ref{thm:real} fails for a fixed $F$ of degree $d\ge1$.
+For arbitrarily
+large $x$ there are then two different subsets with equal absolute
+products. Taking $x$ large enough that $|F(i)|>1$ for every $i\ge x$,
+cancel their common inputs. Let $n$ and $n+D$ be the first
+and last remaining inputs, so $n\ge x$ and
+$D\le c_* L(x)^2$ with $c_*=4/(\pi\log 2)^2$.
+We have $D\ge1$ since a single remaining value
+cannot have absolute value one. Assign coefficients $1$ and $-1$
+to the inputs on the two sides,
+and $0$ to the other positions. We obtain
+\[
+        \sum_{i=0}^D b_i\log|F(n+i)|=0,\qquad
+        B(Z)=\sum_{i=0}^D b_iZ^i,\quad |b_0|=|b_D|=1 .
+\]
+As $\log|F(n+i)|=\log|F(n)|+O_F(D/n)$ uniformly for $0\le i\le D$,
+we have $B(1)\log|F(n)|=O_F(D^2/n)$. Hence $B(1)=0$ by integrality.
+
+Write $B(Z)=(Z-1)^r Q(Z)$ with $Q\in\Z[Z]$ and $Q(1)\ne0$.
+Expanding $B(1+T)$ gives
+\begin{equation}\label{eq:moment}
+  \sum_{i=0}^D b_i i^j=0\quad(0\le j<r),
+  \qquad
+  \sum_{i=0}^D b_i i^r=r!\,Q(1),
+\end{equation}
+since $j!\binom{i}{j}$ is monic of degree $j$ in $i$.
+
+For each complex root $\alpha$ of $F$, counted with multiplicity,
+expand $\log|1+(i-\alpha)/n|$ by taking real parts in the logarithmic
+series. The constant terms cancel. By \eqref{eq:moment}, replacing $i$
+by $i-\alpha$ leaves the first nonzero sum unchanged. Thus
+\[
+   0=\frac{(-1)^{r+1}d(r-1)!Q(1)}{n^r}
+     +O_F\left((D+1)\left(\frac{C_FD}{n}\right)^{r+1}\right),
+\]
+where $C_F=1+\max_\alpha|\alpha|$. The error is uniform in $r$ by
+the geometric series bound once $C_FD/n\le1/2$.
+Comparing the two terms and using $\log(r!)\ge r\log r-r$ gives
+\begin{equation}\label{eq:compare}
+      \log n\le r\log(D/r)-\log |Q(1)|+O_F(r+\log(2D)).
+\end{equation}
+To see the two quantities in \eqref{eq:compare} separately,
+consider the offsets $\{0,3\}$ and $\{1,2\}$. Their sums agree,
+but their sums of squares differ by $4$. Here
+\[
+       1-Z-Z^2+Z^3=(Z-1)^2(Z+1),\qquad r=2,\qquad Q(1)=2.
+\]
+The elementary bound $|Q(1)|\ge1$ suffices for the order of magnitude
+once $r\ll\sqrt D$. A stronger lower bound improves the constant.
+\clearpage
+
+\subsection*{The multiplicity at one}
+
+We reproduce the argument for Werby's upper bound \cite[Theorem~3.3]{Werby}.
+It applies to real coefficients $|b_i|\le1$ with $|b_0|=1$.
+
+\begin{lemma}\label{lem:order}
+If $B$ has a zero of order $r\ge1$ at $1$, then
+$r+1\le(\pi/2)\sqrt{D+1}$.
+\end{lemma}
+
+\begin{proof}
+Change the overall sign so that $b_0=1$. Divide $[-1,1]$ into $D+1$
+equal cells, numbered from right to left, and put $G=b_i$ on cell $i$.
+For every polynomial $P$ of degree less than $r$ the integral of $P$
+over cell $i$ is a polynomial in $i$ of degree less than $r$.
+Hence $\int_{-1}^1 GP=0$ by \eqref{eq:moment}.
+
+Let $U_r$ be the Chebyshev polynomial defined by
+$U_r(\cos\theta)=\sin((r+1)\theta)/\sin\theta$. The function
+$\sgn U_r$ has the same orthogonality. Indeed,
+$P(\cos\theta)\sin\theta$ is a linear combination of
+$\sin(k\theta)$ for $1\le k\le r$, whereas the Fourier sine series of
+$\sgn\sin((r+1)\theta)$ has only frequencies at least $r+1$.
+
+Write $\xi=\cos(\pi/(r+1))$ for the largest zero of $U_r$.
+Test both functions against $P(y)=U_r(y)/(y-\xi)$. On $(\xi,1]$
+we have $P>0$, and on $[-1,\xi)$ we have $(\sgn U_r)P=-|P|$.
+If the rightmost cell extended strictly to the left of $\xi$,
+then $GP=(\sgn U_r)P$ on $(\xi,1]$ and $GP\ge(\sgn U_r)P$
+elsewhere. The inequality is strict just to the left of $\xi$,
+where $G=1$ and $P>0$. This contradicts equality
+of the integrals. Thus
+\[
+  1-\frac{2}{D+1}\ge\xi,\qquad
+  \frac{1}{D+1}\le\sin^2\!\frac{\pi}{2(r+1)}
+                   \le\frac{\pi^2}{4(r+1)^2}.\qedhere
+\]
+\end{proof}
+
+\subsection*{The size of the first nonzero moment}
+
+Equation~\eqref{eq:compare} excludes bounded $D$. Also
+$\sqrt D\log D\ll\log x$ by the assumed width, so
+\eqref{eq:compare} and $|Q(1)|\ge1$ force $r\gg_F\sqrt D$.
+Together with Lemma~\ref{lem:order} this gives $D\asymp_F r^2$.
+We exploit the integrality of $B$ a second time, now at roots of
+unity. For the use of cyclotomic factors to study high multiplicities
+at $1$, see Borwein and Mossinghoff \cite{BM}.
+
+\begin{lemma}\label{lem:coeff}
+For $r\ge2$ and $D\ll_F r^2$,
+$\log|Q(1)|\ge (1-\log 2)r\log r-O_F(r)$.
+\end{lemma}
+
+\begin{proof}
+For a prime $p\le r$, let $\zeta$ be a primitive $p$th root of unity
+and let $e_p$ be the multiplicity of $\zeta$ as a zero of $B$,
+possibly zero. The cyclotomic polynomials $\Phi_p$ are distinct
+irreducibles with $\Phi_p(1)=p$. Thus $\prod_{p\le r}p^{e_p}\mid Q(1)$.
+
+Since $\zeta\ne1$, it has multiplicity $e=e_p$ in $Q$ as well.
+The first nonzero coefficient of $B(\zeta+T)$ is
+\[
+ [T^e]B(\zeta+T)=(\zeta-1)^r[T^e]Q(\zeta+T).
+\]
+Its norm from $\mathbb Q(\zeta)$ is a nonzero integer divisible by
+$p^r$. Every conjugate has absolute value at most
+$(D+1)\binom De$, by expanding each monomial of $B$. Since
+$\binom De (rp)^{-e}\le(1+1/(rp))^D$, we obtain
+\[
+ \frac{r\log p}{p-1}
+ \le \log(D+1)+e_p\log(rp)+\frac{D}{rp}.
+\]
+Multiply by $w(p)=\log p/\log(rp)$ and sum over $p\le r$.
+The terms containing $\log(D+1)$ and $D/(rp)$ contribute $O_F(r)$
+in total, since $w(p)\le\log p/\log r$, $\sum_{p\le r}\log p\ll r$
+and $\sum_{p\le r}(\log p)/p=\log r+O(1)$. Therefore
+\[
+   \log|Q(1)|\ge\sum_{p\le r}e_p\log p
+       \ge r\sum_{p\le r}\frac{\log p}{p}w(p)-O_F(r).
+\]
+Mertens' estimate and partial summation give the last prime sum
+as
+\[
+   \int_1^r \frac{\log t}{\log r+\log t}\,\frac{dt}{t}+O(1)
+      = (1-\log 2)\log r+O(1).\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:real}]
+Since $D\asymp_F r^2$,
+we have $\log(D/r)=\log r+O_F(1)$. Substituting
+Lemma~\ref{lem:coeff} into \eqref{eq:compare} and then applying
+Lemma~\ref{lem:order} gives
+\[
+ \log x\le\log n\le(\log 2)r\log r+O_F(r)
+       \le\frac{\pi\log 2}{4}\sqrt D\log D+O_F(\sqrt D).
+\]
+For $D\le c_* L(x)^2$ the right side is at most
+\[
+  \log x-\frac{\log x\log\log\log x}{\log\log x}
+            +O_F\left(\frac{\log x}{\log\log x}\right).
+\]
+This is less than $\log x$ for all sufficiently large $x$.
+\end{proof}
+
+\paragraph{Formal proof.}
+The Lean~4 proof of Theorem~\ref{thm:one} is
+\href{https://github.com/anotb/polynomial-products/blob/v1.0.0/proofs/EtProof.lean\#L102}{\texttt{ErdosTurk.problem\_one}}.
+It proves the equal-product assertion of Lemma~\ref{lem:gaps}
+directly. For each prime $p$, choose an input where $v_p(f(i))$ is
+maximal. The opposite side has at most $t_e-1$ marks at every occupied
+level. Distances are measured from the leftmost mark of the union at
+that level. Theorem~\ref{thm:real} is proved in Section~\ref{sec:real}
+and is outside the formalization.
+
+\paragraph{Acknowledgements.}
+I used OpenAI GPT 6.3 Astra to develop the arguments, write the Lean
+proof and draft the paper, and Gemini 4 Neon to review the mathematics
+and exposition.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{BM}
+P. Borwein and M.~J. Mossinghoff,
+\href{https://www.cecm.sfu.ca/~pborwein/PAPERS/P153.pdf}{Polynomials with height 1 and prescribed vanishing at 1},
+\emph{Experiment. Math.} \textbf{9} (2000), 425--433.
+
+\bibitem{BF}
+S.~A. Bousla and B. Farhi,
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL23/Farhi/farhi22.pdf\#page=13}{Nontrivial effective lower bounds for the least common multiple of some quadratic sequences},
+\emph{J. Integer Seq.} \textbf{23} (2020), Article 20.6.6.
+
+\bibitem{Dub}
+A. Dubickas,
+\href{https://www.mathnet.ru/eng/aa1806}{On the least common multiple of several consecutive values of a polynomial},
+\emph{St. Petersburg Math. J.} \textbf{34} (2023), 305--311.
+
+\bibitem{DS}
+A. Dubickas and M. Sha,
+\href{https://ems.press/content/serial-article-files/38742\#page=5}{Multiplicative dependence of the translations of algebraic numbers},
+\emph{Rev. Mat. Iberoam.} \textbf{34} (2018), 1789--1808.
+
+\bibitem{ET}
+P. Erd\H{o}s and J. Turk,
+\href{https://users.renyi.hu/~p_erdos/1984-17.pdf}{Products of integers in short intervals},
+\emph{Acta Arith.} \textbf{44} (1984), 147--174.
+
+\bibitem{Werby}
+T. Werby,
+\href{https://hexagonmath.org/pdf/2612.05224v1\#page=4}{The largest order of a zero at 1 of a polynomial with constant term 1 and coefficients bounded by 1 is $(\pi/2)\sqrt N+O(1)$},
+preprint, December 2026, Hexagon 2612.05224v1.
+\end{thebibliography}
+\endgroup
+\end{document}

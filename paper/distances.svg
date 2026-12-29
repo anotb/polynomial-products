@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 884 300" width="884" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">Counting the gaps in the two products equal to 1911</title>
+  <desc id="desc">The four inputs 2, 4, 9 and 16 give values 7, 21, 91 and 273. For 3 the gap is 12. For 7 the gaps from 2 are 2, 7 and 14. For 13 the gap is 7.</desc>
+  <rect width="884" height="300" rx="8" fill="#f9fbfb"/>
+  <path d="M186 96V236 M278 96V236 M508 96V236 M830 96V236" stroke="#becdd2" stroke-dasharray="3 5"/>
+  <g text-anchor="end">
+    <text x="139" y="37" font-family="sans-serif" text-anchor="end" fill="#192f43" font-size="18">Input</text>
+    <text x="139" y="87" font-family="sans-serif" text-anchor="end" fill="#192f43" font-size="18">Value</text>
+    <text x="139" y="139" font-family="sans-serif" text-anchor="end" fill="#192f43" font-size="18">Divisible by 3</text>
+    <text x="139" y="187" font-family="sans-serif" text-anchor="end" fill="#192f43" font-size="18">Divisible by 7</text>
+    <text x="139" y="235" font-family="sans-serif" text-anchor="end" fill="#192f43" font-size="18">Divisible by 13</text>
+  </g>
+  <path d="M186 52H830 M232 48v8 M324 48v8 M370 48v8 M416 48v8 M462 48v8 M554 48v8 M600 48v8 M646 48v8 M692 48v8 M738 48v8 M784 48v8" stroke="#9ab0b9" stroke-width="1.5"/>
+  <g text-anchor="middle">
+    <text x="186" y="37" font-family="sans-serif" text-anchor="middle" fill="#192f43" font-size="21" font-weight="bold">2</text>
+    <text x="278" y="37" font-family="sans-serif" text-anchor="middle" fill="#192f43" font-size="21" font-weight="bold">4</text>
+    <text x="508" y="37" font-family="sans-serif" text-anchor="middle" fill="#192f43" font-size="21" font-weight="bold">9</text>
+    <text x="830" y="37" font-family="sans-serif" text-anchor="middle" fill="#192f43" font-size="21" font-weight="bold">16</text>
+    <g fill="#192f43">
+      <circle cx="186" cy="52" r="4"/><circle cx="278" cy="52" r="4"/>
+      <circle cx="508" cy="52" r="4"/><circle cx="830" cy="52" r="4"/>
+    </g>
+    <text x="186" y="87" font-family="sans-serif" text-anchor="middle" fill="#192f43" font-size="18">7</text><text x="278" y="87" font-family="sans-serif" text-anchor="middle" fill="#192f43" font-size="18">21</text>
+    <text x="508" y="87" font-family="sans-serif" text-anchor="middle" fill="#192f43" font-size="18">91</text><text x="830" y="87" font-family="sans-serif" text-anchor="middle" fill="#192f43" font-size="18">273</text>
+  </g>
+  <path d="M278 133H773 M186 181H233 M278 181H464 M508 181H773 M508 229H786" fill="none" stroke="#11786d" stroke-width="2"/>
+  <g fill="#9a4418">
+    <rect x="272" y="127" width="12" height="12"/><rect x="180" y="175" width="12" height="12"/>
+    <rect x="502" y="223" width="12" height="12"/><rect x="182" y="268" width="11" height="11"/>
+  </g>
+  <g fill="#00665e">
+    <circle cx="830" cy="133" r="6"/><circle cx="278" cy="181" r="6"/>
+    <circle cx="508" cy="181" r="6"/><circle cx="830" cy="181" r="6"/>
+    <circle cx="830" cy="229" r="6"/><circle cx="416" cy="274" r="6"/>
+  </g>
+  <g text-anchor="end">
+    <text x="815" y="139" font-family="sans-serif" text-anchor="end" fill="#00665e" font-size="18" font-weight="bold">+12</text><text x="263" y="187" font-family="sans-serif" text-anchor="end" fill="#00665e" font-size="18" font-weight="bold">+2</text>
+    <text x="493" y="187" font-family="sans-serif" text-anchor="end" fill="#00665e" font-size="18" font-weight="bold">+7</text><text x="815" y="187" font-family="sans-serif" text-anchor="end" fill="#00665e" font-size="18" font-weight="bold">+14</text>
+    <text x="815" y="235" font-family="sans-serif" text-anchor="end" fill="#00665e" font-size="18" font-weight="bold">+7</text>
+  </g>
+  <text x="204" y="279" font-family="sans-serif" text-anchor="start" fill="#405466" font-size="16">First qualifying input</text>
+  <text x="430" y="279" font-family="sans-serif" text-anchor="start" fill="#405466" font-size="16">Distance from that input</text>
+</svg>
